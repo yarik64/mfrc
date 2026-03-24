@@ -1,0 +1,15 @@
+[submodule "third/pico-sdk"]
+	path = third_party/pico-sdk
+	url = https://github.com/raspberrypi/pico-sdk
+[submodule "third_party/pico-mfrc522"]
+	path = third_party/pico-mfrc522
+	url = https://github.com/BenjaminModica/pico-mfrc522
+[submodule "third_party/littlefs"]
+	path = third_party/littlefs
+	url = https://github.com/littlefs-project/littlefs
+[submodule "third_party/FreeRTOS-Kernel"]
+	path = third_party/FreeRTOS-Kernel
+	url = https://github.com/raspberrypi/FreeRTOS-Kernel
+[submodule "third_party/pico-sdk"]
+	path = third_party/pico-sdk
+	url = https://github.com/raspberrypi/pico-sdk
