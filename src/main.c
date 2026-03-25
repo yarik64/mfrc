@@ -21,14 +21,13 @@
 #include "task.h"
 // #include "quene.h"
 // #include "timer.h"
+// #include "semphr.h"
 // #include "croutine.h"
 
 
 // project headers
 #include "task_macro_user.h"
 #include "main_task.h"
-#include "blink_task.h"
-// #include "rfid_task.h"
 
 
 ////////////////////////////////
