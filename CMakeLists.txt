@@ -44,6 +44,8 @@ set( TASKS
 		src/main_task.h
 		src/blink_task.c
 		src/blink_task.h
+		src/rfid_task.c
+		src/rfid_task.h
 )
 
 add_executable(

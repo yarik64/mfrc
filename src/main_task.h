@@ -17,6 +17,7 @@
 #include "task.h"
 
 #include "blink_task.h"
+#include "rfid_task.h"
 #include "task_macro_user.h"
 
 

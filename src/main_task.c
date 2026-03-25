@@ -6,14 +6,6 @@
 void main_task(__unused void *params) {
     // start the led blinking
     xTaskCreate(
-					blink_task_emb,
-					"BlinkThread",
-					BLINK_TASK_STACK_SIZE,
-					NULL,
-					BLINK_TASK_PRIORITY,
-					NULL);
-
-    xTaskCreate(
 					blink_task_white,
 					"BlinkThread",
 					BLINK_TASK_STACK_SIZE,
@@ -23,6 +15,13 @@ void main_task(__unused void *params) {
 
     xTaskCreate(
 					blink_task_red,
+					"BlinkThread",
+					BLINK_TASK_STACK_SIZE,
+					NULL,
+					BLINK_TASK_PRIORITY,
+					NULL);
+    xTaskCreate(
+					blink_task_green,
 					"BlinkThread",
 					BLINK_TASK_STACK_SIZE,
 					NULL,
