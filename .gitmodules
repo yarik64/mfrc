@@ -1,6 +1,3 @@
-[submodule "third/pico-sdk"]
-	path = third_party/pico-sdk
-	url = https://github.com/raspberrypi/pico-sdk
 [submodule "third_party/pico-mfrc522"]
 	path = third_party/pico-mfrc522
 	url = https://github.com/BenjaminModica/pico-mfrc522
