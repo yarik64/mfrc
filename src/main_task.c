@@ -37,7 +37,7 @@ void main_task(__unused void *params) {
 					NULL);
 
     int count = 0;
-    while(true) {
+    for(;;) {
         static int last_core_id = -1;
         if (portGET_CORE_ID() != last_core_id) {
             last_core_id = portGET_CORE_ID();

@@ -29,7 +29,28 @@
 
 
 
+void print_uid(uint8_t uid[4]) {
+	for (int i=0; i<4;  i++)  printf("%x", uid[i]);
+	printf("\n\n");
+}
 
+bool rfid_auth() {
+    if(memcmp(mfrc->uid.uidByte, tag1, 4) == 0  ||
+       memcmp(mfrc->uid.uidByte, tag2, 4) == 0) {
+        printf("Authentication Success\n\r");
+		gpio_put(RELAY_PIN, 0);
+		gpio_put(PICO_DEFAULT_LED_PIN, 1);
+
+		sleep_ms(3000);
+
+		gpio_put(RELAY_PIN, 1);
+		gpio_put(PICO_DEFAULT_LED_PIN, 0);
+    } else {
+        printf("Authentication Failed\n\r");
+		blink_sig(500);
+		sleep_ms(2000);
+    }
+}
 
 void rfid_task(__unused void *params) {
 
@@ -40,10 +61,12 @@ void rfid_task(__unused void *params) {
 	MFRC522Ptr_t mfrc = MFRC522_Init();
     PCD_Init(mfrc, spi0);
     // Initialise UART 0
-    // uart_init(uart0, 115200);
+    uart_init(uart0, 115200);
 
 	printf("Hello rfid!!!\n\n");
     int count = 0;
+	uint8_t UID[4] = {0, 0, 0, 0};
+	bool auth_success = false;
     while(1) {
         static int last_core_id = -1;
         if (portGET_CORE_ID() != last_core_id) {
@@ -69,26 +92,17 @@ void rfid_task(__unused void *params) {
         printf("Uid is: ");
         for(int i = 0; i < 4; i++) {
             printf("%x ", mfrc->uid.uidByte[i]);
-        } printf("\n\r");
+			UID[i]= mfrc->uid.uidByte[i];
+        }
+		printf("\n\r");
 
+		memcpy(mfrc->uid.uidByte, &UID, 4);
 		// uint8_t result[16];
 		// md5String(mfrc->uid, result);
 
-        if(memcmp(mfrc->uid.uidByte, tag1, 4) == 0  ||
-           memcmp(mfrc->uid.uidByte, tag2, 4) == 0) {
-            printf("Authentication Success\n\r");
-			gpio_put(RELAY_PIN, 0);
-			gpio_put(PICO_DEFAULT_LED_PIN, 1);
+		print_uid(UID);
+		rfid_auth(UID);
 
-			sleep_ms(3000);
-
-			gpio_put(RELAY_PIN, 1);
-			gpio_put(PICO_DEFAULT_LED_PIN, 0);
-        } else {
-            printf("Authentication Failed\n\r");
-			blink_sig(500);
-			sleep_ms(2000);
-        }
     }
 ////////////////////////////////////////////////
 //////////// RFID PROCESSING ///////////////////

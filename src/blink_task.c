@@ -22,10 +22,9 @@
 void blink_task_white(__unused void *params) {
     bool on = false;
     printf("blink_task_white starts\n");
-    // pico_init_led();
-    gpio_init(   2);
+    gpio_init(2);
     gpio_set_dir(2, GPIO_OUT);
-    while (true) {
+    for(;;) {
         static int last_core_id = -1;
         if (portGET_CORE_ID() != last_core_id) {
             last_core_id = portGET_CORE_ID();
@@ -40,11 +39,9 @@ void blink_task_white(__unused void *params) {
 void blink_task_red(__unused void *params) {
     bool on = false;
     printf("blink_task_red starts\n");
-    // pico_init_led();
-    gpio_init(   6);
-    gpio_set_dir(6,
-				 GPIO_OUT);
-    while (true) {
+    gpio_init(6);
+    gpio_set_dir(6, GPIO_OUT);
+    for(;;) {
         static int last_core_id = -1;
         if (portGET_CORE_ID() != last_core_id) {
             last_core_id = portGET_CORE_ID();
@@ -58,10 +55,9 @@ void blink_task_red(__unused void *params) {
 void blink_task_green(__unused void *params) {
     bool on = false;
     printf("blink_task_green starts\n");
-    // pico_init_led();
-    gpio_init(   5);
+    gpio_init(5);
     gpio_set_dir(5, GPIO_OUT);
-    while (true) {
+    for(;;) {
         gpio_put(5, on= !on);
         sleep_ms(2000);
     }
