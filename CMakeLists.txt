@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.13...3.27)
 
 
-set(PICO_SDK_PATH ${CMAKE_CURRENT_SOURCE_DIR}/third_party/pico-sdk)
+set(PICO_SDK_PATH        ${CMAKE_CURRENT_SOURCE_DIR}/third_party/pico-sdk)
+set(FREERTOS_KERNEL_PATH ${CMAKE_CURRENT_SOURCE_DIR}/third_party/FreeRTOS-Kernel)
 
 set(CMAKE_MODULE_PATH
 	${CMAKE_MODULE_PATH}
@@ -14,7 +15,11 @@ project(mfrc_hello)
 
 pico_sdk_init()
 
-
+if (NOT FREERTOS_KERNEL_PATH AND NOT DEFINED ENV{FREERTOS_KERNEL_PATH})
+    message("Skipping FreeRTOS examples as FREERTOS_KERNEL_PATH not defined")
+    return()
+endif()
+include(FreeRTOS_Kernel_import.cmake)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/lib)
 link_directories(   ${CMAKE_CURRENT_SOURCE_DIR}/lib)
@@ -34,9 +39,17 @@ add_library(md5
 		lib/md5.c
 		)
 
+set( TASKS
+		src/main_task.c
+		src/main_task.h
+		src/blink_task.c
+		src/blink_task.h
+)
+
 add_executable(
 		${PROJECT_NAME}
         src/main.c
+		${TASKS}
 		third_party/littlefs/lfs.c
 		third_party/littlefs/lfs.h
 		third_party/littlefs/lfs_util.c
@@ -48,6 +61,7 @@ target_include_directories(
 	${PROJECT_NAME}
 	PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/third_party/littlefs
+	${CMAKE_CURRENT_LIST_DIR}/
 )
 
 
@@ -69,5 +83,6 @@ target_link_libraries(
 	hardware_flash
 	md5
 	mfrc522
+	FreeRTOS-Kernel-Heap4
 )
 
