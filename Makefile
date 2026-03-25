@@ -3,6 +3,7 @@ GEN    = Ninja
 BLDDIR = build
 OCDCP  = ocd/
 PRJNME = mfrc_hello
+IFACE  = cmsis-dap
 
 
 
@@ -23,7 +24,7 @@ ninja_build:
 
 flash: build
 	openocd \
-		-f interface/cmsis-dap.cfg \
+		-f interface/$(IFACE).cfg \
 		-f target/rp2040.cfg \
 		-c "adapter speed 5000" \
 		-c "program $(BLDDIR)/$(PRJNME).elf verify reset exit"
