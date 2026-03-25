@@ -6,23 +6,46 @@
 
 // Output PWM signals on pins 0 and 1
 
-#include <stdio.h>
-#include "pico/stdlib.h"
-#include "hardware/pwm.h"
-#include "hardware/spi.h"
-#include "mfrc522.h"
-// #include "md5.h"
+////////////////////////////////
+///////  include headers  //////
+////////////////////////////////
 
-#define RELE_PIN 29
+#include <stdio.h>
+
+#include "pico/stdlib.h"
+#include "pico/multicore.h"
+
+
+// freertos headers
+#include "FreeRTOS.h"
+#include "task.h"
+// #include "quene.h"
+// #include "timer.h"
+// #include "croutine.h"
+
+
+// project headers
+#include "task_macro_user.h"
+#include "main_task.h"
+#include "blink_task.h"
+// #include "rfid_task.h"
+
+
+////////////////////////////////
+///  end of include headers  ///
+////////////////////////////////
+
 
 
 // Perform initialisation
 int pico_led_init(void) {
     gpio_init(   PICO_DEFAULT_LED_PIN);
-    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
+    gpio_set_dir(PICO_DEFAULT_LED_PIN,
+				 GPIO_OUT);
 
-    gpio_init(RELE_PIN);
-    gpio_set_dir(RELE_PIN, GPIO_OUT);
+    gpio_init(   RELAY_PIN);
+    gpio_set_dir(RELAY_PIN,
+				 GPIO_OUT);
     return 0;
 }
 
@@ -41,63 +64,36 @@ int blink_sig(int time) {
 
 
 
+
 int main() {
     stdio_init_all();
 	pico_led_init();
-	gpio_put(RELE_PIN, 1);
+	gpio_put(RELAY_PIN, 1);
 	gpio_put(PICO_DEFAULT_LED_PIN, 0);
 
-
 	blink_sig(500);
+//////////////////////////////////////
+///             FREE RTOS         ///
+/////////////////////////////////////
+    const char *rtos_name;
+    rtos_name = "FreeRTOS";
 
-    uint8_t tag1[] = {0x1b, 0x43, 0x90, 0x6f};
-    uint8_t tag2[] = {0x73, 0xa6, 0x8a, 0x35};
+    printf("Starting %s on both cores:\n", rtos_name);
 
+    TaskHandle_t task;
+    xTaskCreate(
+					main_task,
+					"MainThread",
+					MAIN_TASK_STACK_SIZE,
+					NULL,
+					MAIN_TASK_PRIORITY,
+					&task);
 
-	MFRC522Ptr_t mfrc = MFRC522_Init();
-    PCD_Init(mfrc, spi0);
-    sleep_ms(1000);
-    // Initialise UART 0
-    uart_init(uart0, 115200);
+    vTaskStartScheduler();
 
-	printf("Hello!!!\n\n");
-    while(1) {
-        //Wait for new card
-        printf("Waiting for card\n\r");
-        while(!PICC_IsNewCardPresent(mfrc));
-        //Select the card
-        printf("Selecting card\n\r");
-        PICC_ReadCardSerial(mfrc);
-
-        //Show UID on serial monitor
-        // printf("PICC dump: \n\r");
-        // PICC_DumpToSerial(mfrc, &(mfrc->uid));
-
-        //Authorization with uid
-        printf("Uid is: ");
-        for(int i = 0; i < 4; i++) {
-            printf("%x ", mfrc->uid.uidByte[i]);
-        } printf("\n\r");
-
-		// uint8_t result[16];
-		// md5String(mfrc->uid, result);
-
-        if(memcmp(mfrc->uid.uidByte, tag1, 4) == 0  ||
-           memcmp(mfrc->uid.uidByte, tag2, 4) == 0) {
-            printf("Authentication Success\n\r");
-			gpio_put(RELE_PIN, 0);
-			gpio_put(PICO_DEFAULT_LED_PIN, 1);
-
-			sleep_ms(3000);
-
-			gpio_put(RELE_PIN, 1);
-			gpio_put(PICO_DEFAULT_LED_PIN, 0);
-        } else {
-            printf("Authentication Failed\n\r");
-			blink_sig(500);
-			sleep_ms(2000);
-        }
-    }
+//////////////////////////////////////
+///        END OF FREE RTOS        ///
+//////////////////////////////////////
 }
 
 
