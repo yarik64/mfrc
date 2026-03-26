@@ -27,6 +27,7 @@
 void blink_task_red(__unused void *params);
 void blink_task_white(__unused void *params);
 void blink_task_green(__unused void *params);
+void blink_task_sig(__unused void *params);
 
 
 #endif
