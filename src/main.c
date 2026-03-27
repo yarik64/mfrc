@@ -6,8 +6,7 @@
 
 // Output PWM signals on pins 0 and 1
 
-////////////////////////////////
-///////  include headers  //////
+//////////////////////////////// ///////  include headers  //////
 ////////////////////////////////
 
 #include <stdio.h>
@@ -19,7 +18,7 @@
 // freertos headers
 #include "FreeRTOS.h"
 #include "task.h"
-// #include "quene.h"
+#include "queue.h"
 // #include "timer.h"
 // #include "semphr.h"
 // #include "croutine.h"
@@ -28,23 +27,20 @@
 // project headers
 #include "task_macro_user.h"
 #include "main_task.h"
+#include "rfid_queue.h"
 
 
 ////////////////////////////////
 ///  end of include headers  ///
 ////////////////////////////////
 
-
-
 // Perform initialisation
 int pico_led_init(void) {
     gpio_init(   PICO_DEFAULT_LED_PIN);
-    gpio_set_dir(PICO_DEFAULT_LED_PIN,
-				 GPIO_OUT);
+    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
 
     gpio_init(   RELAY_PIN);
-    gpio_set_dir(RELAY_PIN,
-				 GPIO_OUT);
+    gpio_set_dir(RELAY_PIN, GPIO_OUT);
     return 0;
 }
 
@@ -62,10 +58,9 @@ int blink_sig(int time) {
 }
 
 
-
-
 int main() {
     stdio_init_all();
+    uart_init(uart0, 115200);
 	pico_led_init();
 	gpio_put(RELAY_PIN, 1);
 	gpio_put(PICO_DEFAULT_LED_PIN, 0);
@@ -79,14 +74,17 @@ int main() {
 
     printf("Starting %s on both cores:\n", rtos_name);
 
+	vQueueInit();
+
+	// xQueueSend( xRfidQueue, 111, pdMS_TO_TICKS(100));
     TaskHandle_t task;
     xTaskCreate(
-					main_task,
-					"MainThread",
-					MAIN_TASK_STACK_SIZE,
-					NULL,
-					MAIN_TASK_PRIORITY,
-					&task);
+				main_task,
+				"MainThread",
+				MAIN_TASK_STACK_SIZE,
+				NULL,
+				MAIN_TASK_PRIORITY,
+				&task);
 
     vTaskStartScheduler();
 

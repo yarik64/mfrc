@@ -1,7 +1,5 @@
 // rfid_task.c
 
-#include "rfid_task.h"
-
 #include <stdio.h>
 
 #include "pico/stdlib.h"
@@ -9,9 +7,14 @@
 
 #include "FreeRTOS.h"
 #include "task.h"
+#include "queue.h"
 
 #include "hardware/pwm.h"
 #include "hardware/spi.h"
+
+
+#include "rfid_task.h"
+#include "rfid_queue.h"
 
 
 #include "mfrc522.h"
@@ -27,56 +30,23 @@
 #define LED_DELAY_MS 2000
 
 
-
-
-void print_uid(uint8_t uid[4]) {
-	for (int i=0; i<4;  i++)  printf("%x", uid[i]);
-	printf("\n\n");
-}
-
-bool rfid_auth() {
-    if(memcmp(mfrc->uid.uidByte, tag1, 4) == 0  ||
-       memcmp(mfrc->uid.uidByte, tag2, 4) == 0) {
-        printf("Authentication Success\n\r");
-		gpio_put(RELAY_PIN, 0);
-		gpio_put(PICO_DEFAULT_LED_PIN, 1);
-
-		sleep_ms(3000);
-
-		gpio_put(RELAY_PIN, 1);
-		gpio_put(PICO_DEFAULT_LED_PIN, 0);
-    } else {
-        printf("Authentication Failed\n\r");
-		blink_sig(500);
-		sleep_ms(2000);
-    }
+void print_uid(uint8_t* uid) {
+	printf("UID:= ");
+	for (int i=0; i<4;  i++)  printf("%x ", uid[i]);
+	printf("\n");
 }
 
 void rfid_task(__unused void *params) {
-
-    uint8_t tag1[] = {0x1b, 0x43, 0x90, 0x6f};
-    uint8_t tag2[] = {0x73, 0xa6, 0x8a, 0x35};
-
-
+	// This task listen rfid module and send data to rfid quene
 	MFRC522Ptr_t mfrc = MFRC522_Init();
     PCD_Init(mfrc, spi0);
-    // Initialise UART 0
-    uart_init(uart0, 115200);
 
 	printf("Hello rfid!!!\n\n");
     int count = 0;
-	uint8_t UID[4] = {0, 0, 0, 0};
+	uint8_t uid[4] = {0, 0, 0, 0};
 	bool auth_success = false;
-    while(1) {
-        static int last_core_id = -1;
-        if (portGET_CORE_ID() != last_core_id) {
-            last_core_id = portGET_CORE_ID();
-            printf("RFID task is on core %d\n", last_core_id);
-        }
-        printf("Hello from rfid task count=%u\n", count++);
-////////////////////////////////////////////////
-//////////// RFID PROCESSING ///////////////////
-////////////////////////////////////////////////
+
+	for(;;) {
         //Wait for new card
         printf("Waiting for card\n\r");
         while(!PICC_IsNewCardPresent(mfrc));
@@ -90,22 +60,32 @@ void rfid_task(__unused void *params) {
 
         //Authorization with uid
         printf("Uid is: ");
-        for(int i = 0; i < 4; i++) {
-            printf("%x ", mfrc->uid.uidByte[i]);
-			UID[i]= mfrc->uid.uidByte[i];
-        }
-		printf("\n\r");
+		for(int i = 0; i < 4; i++) { printf("%x ", mfrc->uid.uidByte[i]); }
 
-		memcpy(mfrc->uid.uidByte, &UID, 4);
+
+		memcpy(&uid, mfrc->uid.uidByte, (uint8_t)sizeof(uid));
+        printf("Uid is: ");
+		for(int i = 0; i < 4; i++) { printf("%x ", uid[i]); }
+		print_uid(uid);
 		// uint8_t result[16];
 		// md5String(mfrc->uid, result);
 
-		print_uid(UID);
-		rfid_auth(UID);
+		// тут посылается UID задаче auth.
+		// Если все хорошо- выполняется задача "открыть",
+		// если нет - "сигнализировать неправильную карточку"
+		if (
+				xQueueSend(
+						xRfidQueue,
+						&uid,
+						pdMS_TO_TICKS(100)
+				) == pdPASS) {
+            // printf("UID send:");
+			// print_uid(uid);
+			sleep_ms(2000);
+        }
+		// если карточка - мастер, то включается админский режим
+		// он пока имеет одну опцию - добавить карточку, если ее нет в разрешенном списке, если есть - убрать оттуда
 
     }
-////////////////////////////////////////////////
-//////////// RFID PROCESSING ///////////////////
-////////////////////////////////////////////////
 }
 
