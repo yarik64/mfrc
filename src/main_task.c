@@ -2,9 +2,14 @@
 
 
 #include "main_task.h"
+#include "proc_communication.h"
+
+
 
 void main_task(__unused void *params) {
-    // start the led blinking
+/////////////////////////////////////////////////
+/// start the led blinking //////////////////////
+/////////////////////////////////////////////////
     xTaskCreate(
 					blink_task_white,
 					"BlinkThread",
@@ -12,7 +17,6 @@ void main_task(__unused void *params) {
 					NULL,
 					BLINK_TASK_PRIORITY,
 					NULL);
-
     xTaskCreate(
 					blink_task_red,
 					"BlinkThread",
@@ -27,8 +31,9 @@ void main_task(__unused void *params) {
 					NULL,
 					BLINK_TASK_PRIORITY,
 					NULL);
-
-// start rfid looking
+/////////////////////////////////////////////////
+/// start rfid listen ///////////////////////////
+/////////////////////////////////////////////////
     xTaskCreate(
 					rfid_task,
 					"rfidLook",
@@ -44,7 +49,16 @@ void main_task(__unused void *params) {
 					NULL,
 					RFID_TASK_PRIORITY,
 					NULL);
-
+    xTaskCreate(
+					door_task,
+					"DoorControl",
+					WORKER_TASK_STACK_SIZE,
+					NULL,
+					RFID_TASK_PRIORITY,
+					NULL);
+/////////////////////////////////////////////////
+/////////////////////////////////////////////////
+/////////////////////////////////////////////////
     int count = 0;
     for(;;) {
         printf("Hello from main task count=%u\n", count++);

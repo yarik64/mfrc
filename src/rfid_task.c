@@ -14,8 +14,8 @@
 
 
 #include "rfid_task.h"
-#include "rfid_queue.h"
-
+// #include "rfid_queue.h"
+#include "proc_communication.h"
 
 #include "mfrc522.h"
 // #include "md5.h"

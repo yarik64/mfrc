@@ -19,15 +19,15 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "queue.h"
-// #include "timer.h"
-// #include "semphr.h"
+#include "timers.h"
+#include "semphr.h"
 // #include "croutine.h"
 
 
 // project headers
 #include "task_macro_user.h"
 #include "main_task.h"
-#include "rfid_queue.h"
+#include "proc_communication.h"
 
 
 ////////////////////////////////
@@ -74,9 +74,25 @@ int main() {
 
     printf("Starting %s on both cores:\n", rtos_name);
 
+/////////////////////////////////////////////////
+/// queue ///
+/////////////////////////////////////////////////
+
 	vQueueInit();
 
-	// xQueueSend( xRfidQueue, 111, pdMS_TO_TICKS(100));
+/////////////////////////////////////////////////
+/// timers ///
+/////////////////////////////////////////////////
+
+	vTimersInit();
+
+/////////////////////////////////////////////////
+/// semaphores ///
+/////////////////////////////////////////////////
+
+	vSemaphoreInit();
+
+
     TaskHandle_t task;
     xTaskCreate(
 				main_task,
