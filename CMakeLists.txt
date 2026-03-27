@@ -50,8 +50,10 @@ set(TASKS
 		# src/card_management_task.h
 		src/auth_task.c
 		src/auth_task.h
-		src/rfid_queue.c
-		src/rfid_queue.h
+		src/door_task.c
+		src/door_task.h
+		src/proc_communication.c
+		src/proc_communication.h
 )
 
 add_executable(
