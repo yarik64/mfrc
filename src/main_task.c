@@ -27,6 +27,7 @@ void main_task(__unused void *params) {
 					NULL,
 					BLINK_TASK_PRIORITY,
 					NULL);
+
 // start rfid looking
     xTaskCreate(
 					rfid_task,
@@ -36,15 +37,18 @@ void main_task(__unused void *params) {
 					RFID_TASK_PRIORITY,
 					NULL);
 
+    xTaskCreate(
+					auth_task,
+					"authentification",
+					WORKER_TASK_STACK_SIZE,
+					NULL,
+					RFID_TASK_PRIORITY,
+					NULL);
+
     int count = 0;
     for(;;) {
-        static int last_core_id = -1;
-        if (portGET_CORE_ID() != last_core_id) {
-            last_core_id = portGET_CORE_ID();
-            printf("main task is on core %d\n", last_core_id);
-        }
         printf("Hello from main task count=%u\n", count++);
-        vTaskDelay(3000);
+        vTaskDelay(10000);
     }
 }
 
