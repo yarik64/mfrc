@@ -39,13 +39,19 @@ add_library(md5
 		lib/md5.c
 		)
 
-set( TASKS
+set(TASKS
 		src/main_task.c
 		src/main_task.h
 		src/blink_task.c
 		src/blink_task.h
 		src/rfid_task.c
 		src/rfid_task.h
+		# src/card_management_task.c
+		# src/card_management_task.h
+		src/auth_task.c
+		src/auth_task.h
+		src/rfid_queue.c
+		src/rfid_queue.h
 )
 
 add_executable(
