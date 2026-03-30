@@ -60,6 +60,8 @@ add_executable(
 		${PROJECT_NAME}
         src/main.c
 		${TASKS}
+		src/flash_lfs.c
+		src/flash_lfs.h
 		third_party/littlefs/lfs.c
 		third_party/littlefs/lfs.h
 		third_party/littlefs/lfs_util.c

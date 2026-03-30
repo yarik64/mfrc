@@ -65,6 +65,8 @@ int littlefs_init(void)
         err = lfs_format(&lfs, &cfg);
         if (err) return err;
         err = lfs_mount(&lfs, &cfg);
-    }
+    } else {
+		 printf("LittleFS смонтирован.\n");
+	}
     return err;
 }

@@ -31,7 +31,7 @@
 
 
 void print_uid(uint8_t* uid) {
-	printf("UID:= ");
+	printf("print uid: UID:= ");
 	for (int i=0; i<4;  i++)  printf("%x ", uid[i]);
 	printf("\n");
 }

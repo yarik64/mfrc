@@ -5,6 +5,7 @@
 
 extern lfs_t lfs;
 extern const struct lfs_config cfg;
+extern lfs_file_t file;
 
 // #define PICO_FLASH_SIZE_BYTES 0x1000000
 
