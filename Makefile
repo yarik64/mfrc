@@ -26,7 +26,7 @@ flash: build
 	openocd \
 		-f interface/$(IFACE).cfg \
 		-f target/rp2040.cfg \
-		-c "adapter speed 5000" \
+		-c "adapter speed 1000" \
 		-c "program $(BLDDIR)/$(PRJNME).elf verify reset exit"
 
 
