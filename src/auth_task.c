@@ -78,8 +78,6 @@ int cards_read(void) {
     lfs_ssize_t bytes_read = lfs_file_read(&lfs, &file, &tags, size);
 	for(int i = 0; i < size / sizeof(tags[0]); i++) {
 		lfs_file_read(&lfs, &file, tags[i], sizeof(tags[0]));
-		printf("i:= %i  ", i);
-		print_uid(&tags[i]);
 	}
     if (bytes_read < 0) {
         printf("Ошибка чтения файла: %ld\n", (long)bytes_read);
@@ -123,7 +121,7 @@ bool rfid_auth(uint8_t* uid) {
         			printf("Ошибка открытия файла: %d\n", err);
         			return -1;
     			}
-				lfs_file_seek(&lfs, &file, sizeof(tags[0]) *(i-1), LFS_SEEK_SET);
+				lfs_file_seek(&lfs, &file, sizeof(tags[0]) *i, LFS_SEEK_SET);
 				if(lfs_file_write(&lfs, &file, uid, sizeof(uid))) {
 						printf("rfid_auth: uid writed\n");
 				}

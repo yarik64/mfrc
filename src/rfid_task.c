@@ -59,28 +59,19 @@ void rfid_task(__unused void *params) {
         // PICC_DumpToSerial(mfrc, &(mfrc->uid));
 
         //Authorization with uid
-        printf("Uid is: ");
-		for(int i = 0; i < 4; i++) { printf("%x ", mfrc->uid.uidByte[i]); }
-
+        // printf("Uid is: "); for(int i = 0; i < 4; i++) { printf("%x ", mfrc->uid.uidByte[i]); }
 
 		memcpy(&uid, mfrc->uid.uidByte, (uint8_t)sizeof(uid));
-        printf("Uid is: ");
-		for(int i = 0; i < 4; i++) { printf("%x ", uid[i]); }
-		print_uid(uid);
 		// uint8_t result[16];
 		// md5String(mfrc->uid, result);
 
-		// тут посылается UID задаче auth.
-		// Если все хорошо- выполняется задача "открыть",
-		// если нет - "сигнализировать неправильную карточку"
-		if (
-				xQueueSend(
+		if (xQueueSend(
 						xRfidQueue,
 						&uid,
 						pdMS_TO_TICKS(100)
 				) == pdPASS) {
-            // printf("UID send:");
-			// print_uid(uid);
+            printf("UID send:");
+			print_uid(uid);
 			sleep_ms(2000);
         }
 		// если карточка - мастер, то включается админский режим
