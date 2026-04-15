@@ -3,7 +3,7 @@
 ## How to build
 
 ```sh
-PROJECT_NAME=boring_acs
+PROJECT_NAME=mfrc_hello
 $ git clone https://github.com/yarik64/"${PROJECT_NAME}".git
 $ cd ${PROJECT_NAME}
 $ git submodule update --init --recursive
