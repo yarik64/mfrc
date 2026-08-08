@@ -92,7 +92,7 @@ int cards_read(void) {
     printf("Содержимое файла:\n");
 	for(int i = 0; i < sizeof(*tags)/sizeof(*tags[0]) + 1; i++) {
 		printf("#%i: ", i);
-		print_uid(&tags[i]);
+		print_uid(tags[i]);
 	}
 
     // free(tags);
@@ -106,12 +106,12 @@ bool rfid_auth(uint8_t* uid) {
 	printf("rfid_auth: beginning.\n");
 	printf("size: tags=%i, tags[0]=%i\n", sizeof(*tags), sizeof(*tags[0]));
 	for(int i = 0; i < sizeof(*tags) / sizeof(*tags[0]); i++) {
-		print_uid(&tags[i]);
+		print_uid(tags[i]);
 	}
 
 	for(int i = 0; i < sizeof(*tags) / sizeof(*tags[0]); i++ ) {
 		printf("rfid_auth: uid compare...  ");
-		print_uid(&tags[i]);
+		print_uid(tags[i]);
 		print_uid(uid);
 		if(memcmp(uid, &tags[i], sizeof(tags[0])) == 0) {
 			if(master_card) {

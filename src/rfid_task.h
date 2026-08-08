@@ -18,6 +18,7 @@
 
 
 void rfid_task(__unused void *params);
+void print_uid(uint8_t* uid);
 
 
 #endif
