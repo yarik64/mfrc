@@ -72,7 +72,7 @@ void rfid_task(__unused void *params) {
 				) == pdPASS) {
             printf("UID send:");
 			print_uid(uid);
-			sleep_ms(2000);
+			sleep_ms(LED_DELAY_MS);
         }
 		// если карточка - мастер, то включается админский режим
 		// он пока имеет одну опцию - добавить карточку, если ее нет в разрешенном списке, если есть - убрать оттуда
