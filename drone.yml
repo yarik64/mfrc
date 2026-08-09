@@ -1,0 +1,110 @@
+# hellkar/mfrc — RP2040 access-control firmware → private Nexus raw
+#
+# Artifacts (auth required, not in anonymous allowlist):
+#   https://nexus.ppls.space/repository/ppls-raw/hellkar/mfrc/dev/mfrc_hello.elf
+#   https://nexus.ppls.space/repository/ppls-raw/hellkar/mfrc/dev/mfrc_hello-<sha>.elf
+#
+# Secrets: drone-pipeline-secrets (X-Drone-Repos includes hellkar/*).
+# Drone YAML substitutes ${VAR} at parse time — use $$VAR / printenv in scripts.
+
+kind: pipeline
+type: kubernetes
+name: mfrc
+
+clone:
+  depth: 1
+
+trigger:
+  event:
+    - push
+    - pull_request
+    - custom
+  branch:
+    - dev
+
+steps:
+  - name: build
+    image: alt:sisyphus
+    pull: if-not-exists
+    commands:
+      - |
+        set -eu
+        apt-get update
+        apt-get install -y \
+          git make cmake ninja-build python3 \
+          gcc gcc-c++ \
+          arm-none-eabi-gcc arm-none-eabi-gcc-c++
+        # GitHub DNS from some drone nodes is flaky — retry submodule fetch.
+        ok=0
+        for i in 1 2 3 4 5 6; do
+          echo "submodule init attempt $$i"
+          if git submodule sync --recursive \
+            && git submodule update --init --recursive --jobs 4; then
+            ok=1
+            break
+          fi
+          sleep $$((i * 10))
+        done
+        test "$$ok" = "1"
+        test -f third_party/pico-sdk/pico_sdk_init.cmake
+        make build
+        test -f build/mfrc_hello.elf
+        ls -la build/mfrc_hello.elf
+
+  - name: publish
+    image: curlimages/curl:8.10.1
+    pull: if-not-exists
+    depends_on:
+      - build
+    environment:
+      NEXUS_URL: http://infra-nexus-nexus-repository-manager.infra-nexus.svc.cluster.local:8081
+      NEXUS_USER:
+        from_secret: nexus_user
+      NEXUS_PASSWORD:
+        from_secret: nexus_password
+      NEXUS_RAW_REPO:
+        from_secret: nexus_raw_repo
+    commands:
+      - |
+        set -eu
+        ELF=build/mfrc_hello.elf
+        test -f "$$ELF"
+        SHA=$$DRONE_COMMIT_SHA
+        test -n "$$SHA"
+        BASE="$$NEXUS_URL/repository/$$NEXUS_RAW_REPO/hellkar/mfrc/dev"
+        PUBLIC="https://nexus.ppls.space/repository/$$NEXUS_RAW_REPO/hellkar/mfrc/dev"
+        curl -fsS -u "$$NEXUS_USER:$$NEXUS_PASSWORD" \
+          --upload-file "$$ELF" \
+          "$$BASE/mfrc_hello-$$SHA.elf"
+        curl -fsS -u "$$NEXUS_USER:$$NEXUS_PASSWORD" \
+          --upload-file "$$ELF" \
+          "$$BASE/mfrc_hello.elf"
+        echo "uploaded: $$PUBLIC/mfrc_hello-$$SHA.elf"
+        echo "latest:   $$PUBLIC/mfrc_hello.elf (auth required)"
+    when:
+      event:
+        - push
+        - custom
+      branch:
+        - dev
+
+---
+kind: secret
+name: nexus_user
+get:
+  path: drone-pipeline-secrets
+  name: nexus_user
+
+---
+kind: secret
+name: nexus_password
+get:
+  path: drone-pipeline-secrets
+  name: nexus_password
+
+---
+kind: secret
+name: nexus_raw_repo
+get:
+  path: drone-pipeline-secrets
+  name: nexus_raw_repo
