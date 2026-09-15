@@ -22,7 +22,7 @@ endif()
 include(${PICO_SDK_PATH}/external/pico_sdk_import.cmake)
 include(${FREERTOS_KERNEL_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
 
-project(mfrc_hello)
+project(mfrc_hello LANGUAGES C CXX ASM)
 
 pico_sdk_init()
 
