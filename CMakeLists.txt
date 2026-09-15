@@ -1,28 +1,34 @@
 cmake_minimum_required(VERSION 3.13...3.27)
 
 
-set(PICO_SDK_PATH        ${CMAKE_CURRENT_SOURCE_DIR}/third_party/pico-sdk)
-set(FREERTOS_KERNEL_PATH ${CMAKE_CURRENT_SOURCE_DIR}/third_party/FreeRTOS-Kernel)
+set(PICO_BOARD      pico)
+set(PICO_PLATFORM   rp2040)
+set(PICO_COMPILER   pico_arm_cortex_m0plus_gcc)
+set(PICO_GCC_TRIPLE arm-none-eabi)
 
-set(CMAKE_MODULE_PATH
-	${CMAKE_MODULE_PATH}
-	${PICO_SDK_PATH}
-)
+set(PICO_SDK_PATH        $ENV{PICO_SDK_PATH})
+set(FREERTOS_KERNEL_PATH $ENV{FREERTOS_KERNEL_PATH})
+
+if (NOT PICO_SDK_PATH  AND NOT DEFINED ENV{PICO_SDK_PATH})
+	message("Error!!! PICO_SDK_PATH not defined")
+    return()
+endif()
+
+if (NOT FREERTOS_KERNEL_PATH AND NOT DEFINED ENV{FREERTOS_KERNEL_PATH})
+	message("Error!!! FREERTOS_KERNEL_PATH not defined")
+    return()
+endif()
 
 include(${PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+include(${FREERTOS_KERNEL_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
 
 project(mfrc_hello)
 
 pico_sdk_init()
 
-if (NOT FREERTOS_KERNEL_PATH AND NOT DEFINED ENV{FREERTOS_KERNEL_PATH})
-    message("Skipping FreeRTOS examples as FREERTOS_KERNEL_PATH not defined")
-    return()
-endif()
-include(FreeRTOS_Kernel_import.cmake)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/lib)
-link_directories(   ${CMAKE_CURRENT_SOURCE_DIR}/lib)
+   link_directories(${CMAKE_CURRENT_SOURCE_DIR}/lib)
 
 add_library(mfrc522
 		lib/mfrc522.h
