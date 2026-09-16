@@ -27,11 +27,7 @@ project(mfrc_hello LANGUAGES C CXX ASM)
 pico_sdk_init()
 
 
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/lib)
-   link_directories(${CMAKE_CURRENT_SOURCE_DIR}/lib)
-
 add_library(mfrc522
-		lib/mfrc522.h
 		lib/mfrc522.c
 		)
 
@@ -41,25 +37,17 @@ target_link_libraries(mfrc522
 		)
 
 add_library(md5
-		lib/md5.h
 		lib/md5.c
 		)
 
 set(TASKS
 		src/main_task.c
-		src/main_task.h
 		src/blink_task.c
-		src/blink_task.h
 		src/rfid_task.c
-		src/rfid_task.h
 		# src/card_management_task.c
-		# src/card_management_task.h
 		src/auth_task.c
-		src/auth_task.h
 		src/door_task.c
-		src/door_task.h
 		src/proc_communication.c
-		src/proc_communication.h
 )
 
 add_executable(
@@ -68,11 +56,8 @@ add_executable(
         src/misc_fn.c
 		${TASKS}
 		src/flash_lfs.c
-		src/flash_lfs.h
 		third_party/littlefs/lfs.c
-		third_party/littlefs/lfs.h
 		third_party/littlefs/lfs_util.c
-		third_party/littlefs/lfs_util.h
 )
 
 
@@ -80,7 +65,9 @@ target_include_directories(
 	${PROJECT_NAME}
 	PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/third_party/littlefs
-	${CMAKE_CURRENT_LIST_DIR}/
+	${CMAKE_CURRENT_LIST_DIR}/include
+	${CMAKE_CURRENT_LIST_DIR}/lib
+	${CMAKE_CURRENT_LIST_DIR}
 )
 
 
