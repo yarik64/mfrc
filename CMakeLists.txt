@@ -65,6 +65,7 @@ set(TASKS
 add_executable(
 		${PROJECT_NAME}
         src/main.c
+        src/misc_fn.c
 		${TASKS}
 		src/flash_lfs.c
 		src/flash_lfs.h

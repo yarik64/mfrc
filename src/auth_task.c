@@ -2,6 +2,7 @@
 
 #include "auth_task.h"
 #include "proc_communication.h"
+#include "misc_fn.h"
 
 #include <stdio.h>
 
@@ -81,7 +82,7 @@ int cards_read(void) {
 	}
     if (bytes_read < 0) {
         printf("Ошибка чтения файла: %ld\n", (long)bytes_read);
-        free(tags);
+        // free(tags);
         lfs_file_close(&lfs, &file);
         return -1;
     }

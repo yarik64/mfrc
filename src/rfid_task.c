@@ -16,6 +16,7 @@
 #include "rfid_task.h"
 // #include "rfid_queue.h"
 #include "proc_communication.h"
+#include "misc_fn.h"
 
 #include "mfrc522.h"
 // #include "md5.h"
@@ -29,12 +30,6 @@
 // Delay between led blinking
 #define LED_DELAY_MS 2000
 
-
-void print_uid(uint8_t* uid) {
-	printf("print uid: UID:= ");
-	for (int i=0; i<4;  i++)  printf("%x ", uid[i]);
-	printf("\n");
-}
 
 void rfid_task(__unused void *params) {
 	// This task listen rfid module and send data to rfid quene
