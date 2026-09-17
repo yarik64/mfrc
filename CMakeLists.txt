@@ -1,13 +1,14 @@
 cmake_minimum_required(VERSION 3.13...3.27)
 
 
-set(PICO_BOARD      pico)
-set(PICO_PLATFORM   rp2040)
-set(PICO_COMPILER   pico_arm_cortex_m0plus_gcc)
-set(PICO_GCC_TRIPLE arm-none-eabi)
+set(PICO_BOARD             pico)
+set(PICO_PLATFORM          rp2040)
+set(PICO_COMPILER          pico_arm_cortex_m0plus_gcc)
+set(PICO_GCC_TRIPLE        arm-none-eabi)
 
-set(PICO_SDK_PATH        $ENV{PICO_SDK_PATH})
-set(FREERTOS_KERNEL_PATH $ENV{FREERTOS_KERNEL_PATH})
+set(PICO_SDK_PATH          $ENV{PICO_SDK_PATH})
+set(FREERTOS_KERNEL_PATH   $ENV{FREERTOS_KERNEL_PATH})
+
 
 if (NOT PICO_SDK_PATH  AND NOT DEFINED ENV{PICO_SDK_PATH})
 	message("Error!!! PICO_SDK_PATH not defined")
@@ -78,6 +79,7 @@ pico_set_linker_script(
 		${PROJECT_NAME}
 		${CMAKE_CURRENT_LIST_DIR}/memmap_copy_to_ram.ld
 )
+
 target_compile_definitions(${PROJECT_NAME} PRIVATE PICO_COPY_TO_RAM=1)
 
 # pull in common dependencies and additional pwm hardware support
