@@ -31,5 +31,5 @@ flash: build
 
 
 clean:
-	$(RM) -r $(wildcard ./*~ ./src/*~ $(BLDDIR))
+	$(RM) -r $(wildcard ./*~ ./*/*~ $(BLDDIR))
 
