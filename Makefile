@@ -8,7 +8,7 @@ IFACE  = cmsis-dap
 
 
 
-build: cmake ninja_build
+build: ninja_build
 
 
 cmake: CMakeLists.txt
@@ -18,7 +18,7 @@ cmake: CMakeLists.txt
 		-DCMAKE_BUILD_TYPE=Debug
 
 
-ninja_build:
+ninja_build: cmake
 	ninja-build -C $(BLDDIR)
 
 
