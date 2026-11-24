@@ -1,6 +1,6 @@
-// blink_task.c
+// task_blink.c
 
-#include "blink_task.h"
+#include "task_blink.h"
 
 #include <stdio.h>
 
@@ -19,9 +19,9 @@
 
 
 
-void blink_task_white(__unused void *params) {
+void task_blink_white(__unused void *params) {
     bool on = false;
-    printf("blink_task_white starts\n");
+    printf("blink_white starts\n");
     gpio_init(2);
     gpio_set_dir(2, GPIO_OUT);
     for(;;) {
@@ -31,9 +31,9 @@ void blink_task_white(__unused void *params) {
 }
 
 
-void blink_task_red(__unused void *params) {
+void task_blink_red(__unused void *params) {
     bool on = false;
-    printf("blink_task_red starts\n");
+    printf("blink_red starts\n");
     gpio_init(6);
     gpio_set_dir(6, GPIO_OUT);
     for(;;) {
@@ -42,9 +42,9 @@ void blink_task_red(__unused void *params) {
     }
 }
 
-void blink_task_green(__unused void *params) {
+void task_blink_green(__unused void *params) {
     bool on = false;
-    printf("blink_task_green starts\n");
+    printf("blink_green starts\n");
     gpio_init(5);
     gpio_set_dir(5, GPIO_OUT);
     for(;;) {
@@ -53,7 +53,7 @@ void blink_task_green(__unused void *params) {
     }
 }
 
-void blink_task_sig(__unused void *params) {
+void task_blink_sig(__unused void *params) {
 	gpio_put(PICO_DEFAULT_LED_PIN, 1);
 	sleep_ms(300);
 	gpio_put(PICO_DEFAULT_LED_PIN, 0);

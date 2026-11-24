@@ -1,7 +1,7 @@
 // proc_communication.c
 
 #include "proc_communication.h"
-#include "door_task.h"
+#include "task_door.h"
 
 QueueHandle_t xRfidQueue         = NULL;
 SemaphoreHandle_t xAuthSemaphore = NULL;

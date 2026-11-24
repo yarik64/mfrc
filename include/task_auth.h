@@ -1,7 +1,7 @@
-// door_task.h
+// task_auth.h
 
-#ifndef DOOR_TASK_H
-#define DOOR_TASK_H
+#ifndef AUTH_TASK_H
+#define AUTH_TASK_H
 
 ////////////////////////////////
 ///////  INCLUDE HEADERS  //////
@@ -15,7 +15,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
-#include "main_task.h"
+#include "task_main.h"
 
 ////////////////////////////////
 ///  END OF INCLUDE HEADERS  ///
@@ -23,8 +23,7 @@
 
 
 
-void vDoorTimerCallback( TimerHandle_t xTimer );
-void door_task(__unused void *params);
+void task_auth(__unused void *params);
 
 
 #endif

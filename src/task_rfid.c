@@ -1,4 +1,4 @@
-// rfid_task.c
+// task_rfid.c
 
 #include <stdio.h>
 
@@ -13,7 +13,7 @@
 #include "hardware/spi.h"
 
 
-#include "rfid_task.h"
+#include "task_rfid.h"
 // #include "rfid_queue.h"
 #include "proc_communication.h"
 #include "misc_fn.h"
@@ -31,7 +31,7 @@
 #define LED_DELAY_MS 2000
 
 
-void rfid_task(__unused void *params) {
+void task_rfid(__unused void *params) {
 	// This task listen rfid module and send data to rfid quene
 	MFRC522Ptr_t mfrc = MFRC522_Init();
     PCD_Init(mfrc, spi0);

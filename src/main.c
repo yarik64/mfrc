@@ -26,7 +26,7 @@
 
 // project headers
 #include "task_macro_user.h"
-#include "main_task.h"
+#include "task_main.h"
 #include "proc_communication.h"
 #include "misc_fn.h"
 
@@ -72,7 +72,7 @@ int main() {
 
     TaskHandle_t task;
     xTaskCreate(
-				main_task,
+				task_main,
 				"MainThread",
 				MAIN_TASK_STACK_SIZE,
 				NULL,

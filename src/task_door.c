@@ -1,6 +1,6 @@
-// door_task.c
+// task_door.c
 
-#include "door_task.h"
+#include "task_door.h"
 #include "proc_communication.h"
 
 #include <stdio.h>
@@ -31,7 +31,7 @@ void vDoorTimerCallback( TimerHandle_t xTimer )
     // xQueueSend(xQueue, &data, 0); 
 }
 
-void door_task(__unused void *params) {
+void task_door(__unused void *params) {
     for(;;) {
 		///  my code here  ///
 		if (xSemaphoreTake(xAuthSemaphore, portMAX_DELAY) == pdTRUE) {

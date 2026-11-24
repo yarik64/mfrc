@@ -6,8 +6,6 @@ RUN apt-get update && apt-get install -y \
 					cmake \
 					ninja-build \
 					python3 \
-					gcc \
-					gcc-c++ \
 					arm-none-eabi-gcc \
 					arm-none-eabi-gcc-c++ \
 					;

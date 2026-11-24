@@ -1,31 +1,31 @@
-// main_task.c
+// task_main.c
 
 
-#include "main_task.h"
+#include "task_main.h"
 #include "proc_communication.h"
 
 
 
-void main_task(__unused void *params) {
+void task_main(__unused void *params) {
 /////////////////////////////////////////////////
 /// start the led blinking //////////////////////
 /////////////////////////////////////////////////
     xTaskCreate(
-					blink_task_white,
+					task_blink_white,
 					"BlinkThread",
 					BLINK_TASK_STACK_SIZE,
 					NULL,
 					BLINK_TASK_PRIORITY,
 					NULL);
     xTaskCreate(
-					blink_task_red,
+					task_blink_red,
 					"BlinkThread",
 					BLINK_TASK_STACK_SIZE,
 					NULL,
 					BLINK_TASK_PRIORITY,
 					NULL);
     xTaskCreate(
-					blink_task_green,
+					task_blink_green,
 					"BlinkThread",
 					BLINK_TASK_STACK_SIZE,
 					NULL,
@@ -35,7 +35,7 @@ void main_task(__unused void *params) {
 /// start rfid listen ///////////////////////////
 /////////////////////////////////////////////////
     xTaskCreate(
-					rfid_task,
+					task_rfid,
 					"rfidLook",
 					WORKER_TASK_STACK_SIZE,
 					NULL,
@@ -43,14 +43,14 @@ void main_task(__unused void *params) {
 					NULL);
 
     xTaskCreate(
-					auth_task,
+					task_auth,
 					"authentification",
 					WORKER_TASK_STACK_SIZE,
 					NULL,
 					RFID_TASK_PRIORITY,
 					NULL);
     xTaskCreate(
-					door_task,
+					task_door,
 					"DoorControl",
 					WORKER_TASK_STACK_SIZE,
 					NULL,

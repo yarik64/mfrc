@@ -42,12 +42,12 @@ add_library(md5
 		)
 
 set(TASKS
-		src/main_task.c
-		src/blink_task.c
-		src/rfid_task.c
-		# src/card_management_task.c
-		src/auth_task.c
-		src/door_task.c
+		src/task_main.c
+		src/task_blink.c
+		src/task_rfid.c
+		# src/task_card_management.c
+		src/task_auth.c
+		src/task_door.c
 		src/proc_communication.c
 )
 

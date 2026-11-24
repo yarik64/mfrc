@@ -1,6 +1,6 @@
-// auth_task.c
+// task_auth.c
 
-#include "auth_task.h"
+#include "task_auth.h"
 #include "proc_communication.h"
 #include "misc_fn.h"
 
@@ -167,7 +167,7 @@ void vMCTimerCallback( TimerHandle_t xTimer )
 }
 
 
-void auth_task(__unused void *params) {
+void task_auth(__unused void *params) {
     uint8_t uid[4] = {0, 0, 0, 0};
     printf("auth task starts\n");
 
