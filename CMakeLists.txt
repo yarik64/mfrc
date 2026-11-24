@@ -68,7 +68,6 @@ target_include_directories(
     ${CMAKE_CURRENT_LIST_DIR}/third_party/littlefs
 	${CMAKE_CURRENT_LIST_DIR}/include
 	${CMAKE_CURRENT_LIST_DIR}/lib
-	${CMAKE_CURRENT_LIST_DIR}
 )
 
 
