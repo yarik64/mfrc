@@ -61,7 +61,6 @@ add_executable(
 		third_party/littlefs/lfs_util.c
 )
 
-
 target_include_directories(
 	${PROJECT_NAME}
 	PRIVATE
@@ -69,7 +68,6 @@ target_include_directories(
 	${CMAKE_CURRENT_LIST_DIR}/include
 	${CMAKE_CURRENT_LIST_DIR}/lib
 )
-
 
 pico_enable_stdio_usb( ${PROJECT_NAME} 1)
 pico_enable_stdio_uart(${PROJECT_NAME} 0)
