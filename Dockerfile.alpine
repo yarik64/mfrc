@@ -1,0 +1,29 @@
+FROM alpine:latest
+
+RUN apk update && apk upgrade
+RUN apk add \
+		git \
+		make \
+		cmake \
+		ninja-build \
+		python3 \
+		gcc-arm-none-eabi \
+		g++-arm-none-eabi
+
+COPY . .
+
+RUN git submodule update --init third_party/FreeRTOS-Kernel
+RUN git submodule update --init third_party/pico-mfrc522
+RUN git submodule update --init third_party/littlefs
+RUN git submodule update --init third_party/pico-sdk
+RUN git -C third_party/pico-sdk submodule update --init lib/tinyusb
+
+
+ENV PICO_SDK_PATH=/third_party/pico-sdk
+ENV FREERTOS_KERNEL_PATH=/third_party/FreeRTOS-Kernel
+ENV PATH="/usr/lib/ninja-build/bin/:${PATH}"
+ENV BLDR=ninja
+
+
+CMD  ["make", "build"]
+
