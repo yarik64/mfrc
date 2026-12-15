@@ -30,7 +30,7 @@ flash: build
 		-c "adapter speed 1000" \
 		-c "program $(BLDDIR)/$(PRJNME).elf verify reset exit"
 
-docker: Dockerfile
+docker: Dockerfile.alpine
 	docker build -f Dockerfile.alpine -t rp2040_car .
 
 clean:
